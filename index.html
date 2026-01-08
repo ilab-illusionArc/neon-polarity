@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover" />
+    <title>NEON POLARITY: RIFT RUNNER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --sat: env(safe-area-inset-top);
+        --sar: env(safe-area-inset-right);
+        --sab: env(safe-area-inset-bottom);
+        --sal: env(safe-area-inset-left);
+      }
+      html, body { 
+          margin: 0; 
+          padding: 0; 
+          width: 100%; 
+          height: 100dvh; 
+          overflow: hidden; 
+          background: #050011; 
+          user-select: none; 
+          -webkit-user-select: none; 
+          touch-action: none;
+      }
+      #root {
+          width: 100%;
+          height: 100%;
+          touch-action: none;
+      }
+      canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+      .scanlines {
+        background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+        background-size: 100% 4px;
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        pointer-events: none;
+        z-index: 10;
+        opacity: 0.6;
+      }
+      .vignette {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: radial-gradient(circle, transparent 50%, black 100%);
+        pointer-events: none;
+        z-index: 11;
+        opacity: 0.5;
+      }
+      .safe-padding {
+        padding-top: max(1rem, var(--sat));
+        padding-right: max(1rem, var(--sar));
+        padding-bottom: max(1rem, var(--sab));
+        padding-left: max(1rem, var(--sal));
+      }
+      .glitch-effect {
+          text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff;
+          animation: glitch 1s infinite alternate-reverse;
+      }
+      @keyframes glitch {
+          0% { text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+          25% { text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff; }
+          50% { text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+          75% { text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff; }
+          100% { text-shadow: 2px 0 #ff00ff, -2_px 0 #00ffff; }
+      }
+
+      /* Custom Premium Menu Animations */
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      .animate-float {
+        animation: float 4s ease-in-out infinite;
+      }
+
+      @keyframes glow-pulse {
+        0%, 100% { filter: drop-shadow(0 0 15px rgba(34, 211, 238, 0.4)); }
+        50% { filter: drop-shadow(0 0 25px rgba(34, 211, 238, 0.7)); }
+      }
+      .animate-glow-pulse {
+        animation: glow-pulse 3s infinite;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(34, 211, 238, 0.3);
+        border-radius: 2px;
+      }
+
+      /* Focus states for accessibility */
+      button:focus-visible {
+        outline: 2px solid #00ffff;
+        outline-offset: 4px;
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.2.3",
+    "react/jsx-runtime": "https://esm.sh/react@19.2.3/jsx-runtime",
+    "react-dom/client": "https://esm.sh/react-dom@19.2.3/client",
+    "three": "https://esm.sh/three@0.182.0",
+    "three/examples/jsm/": "https://esm.sh/three@0.182.0/examples/jsm/",
+    "firebase/app": "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "three/": "https://esm.sh/three@^0.182.0/",
+    "firebase/": "https://esm.sh/firebase@^12.7.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
